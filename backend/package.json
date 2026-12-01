@@ -10,9 +10,11 @@
     "scripts": {
         "start": "node src/server.js",
         "dev": "node --watch src/server.js",
-        "test": "node --test"
+        "test": "node --test",
+        "test:integration": "node --env-file=.env --test tests/integration/db.integration.js"
     },
     "dependencies": {
-        "express": "^5.1.0"
+        "express": "^5.1.0",
+        "mysql2": "^3.11.0"
     }
 }

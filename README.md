@@ -128,6 +128,7 @@ La organización general contempla:
 ```text
 tazza-du-vita/
 ├── assets/                 # Recursos gráficos y estáticos
+├── backend/                # Conexión con la base de datos
 ├── css/                    # Estilos de la aplicación
 ├── docs/                   # Documentación oficial
 │   ├── 00-direccion-proyecto.md
@@ -141,9 +142,9 @@ tazza-du-vita/
 │   └── 08-protocolo-colaboracion.md
 ├── js/                     # JavaScript del frontend
 ├── pages/                  # Páginas HTML adicionales
-|-- tests/                  # Pruebas Unitarias
+├── tests/                  # Pruebas Unitarias
 ├── index.html              # Entrada principal
-|-- package.json
+├── package.json
 └── README.md               # Presentación del repositorio
 ```
 
