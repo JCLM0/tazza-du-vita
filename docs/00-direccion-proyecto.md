@@ -2,10 +2,10 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.1
+**Versión del documento:** 1.3
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 24 de noviembre de 2026
-**Estado:** Versión inicial de referencia
+**Última actualización:** 4 de diciembre de 2026
+**Estado:** Documento rector vigente; metodología de colaboración actualizada.
 **Responsable de las decisiones:** Responsable del proyecto
 
 ---
@@ -221,6 +221,18 @@ Las siguientes decisiones complementan las del registro inicial. Se conservan lo
 
 El detalle de las reglas, sus excepciones y su implementación se mantiene en los documentos especializados. La aprobación del diseño del flujo de pagos **no** equivale a contratar o integrar una pasarela.
 
+### 5.5. Decisiones adicionales aprobadas — 04/12/2026
+
+| Identificador | Decisión | Estado |
+|---|---|---|
+| DEC-2026-12-001 | CORE (ChatGPT) será el asistente principal para la coordinación, planificación, documentación, supervisión y seguimiento, con participación técnica cuando corresponda. | Aprobada |
+| DEC-2026-12-002 | Claude será el colaborador técnico principal del proyecto. | Aprobada |
+| DEC-2026-12-003 | Codex será el colaborador técnico alternativo cuando se necesite una segunda opinión o una capacidad específica. | Aprobada |
+| DEC-2026-12-004 | Ningún asistente o colaborador podrá modificar archivos, configuraciones o datos del proyecto sin autorización expresa del responsable y dentro del alcance concedido. | Aprobada |
+| DEC-2026-12-005 | La entrega de una tarea no equivale a su aceptación. El cierre requiere las verificaciones aplicables y la aprobación del responsable. | Aprobada |
+
+Estas decisiones complementan los acuerdos anteriores y se aplican mediante el Documento 08. No modifican el alcance funcional ni las decisiones de arquitectura de la V1.
+
 ## 6. Asuntos pendientes de definición
 
 Las siguientes cuestiones no deben interpretarse como decisiones aprobadas.
@@ -320,23 +332,26 @@ Sus responsabilidades incluyen:
 - Definir prioridades.
 - Proporcionar información del negocio cuando sea necesaria.
 - Revisar y aceptar las funcionalidades desarrolladas.
-- Autorizar modificaciones relevantes de arquitectura y diseño.
+- Autorizar expresamente las modificaciones de archivos, configuraciones y datos del proyecto, así como los cambios relevantes de arquitectura y diseño.
+- Aprobar el cierre y la integración de las tareas una vez revisadas y verificadas.
 
 ### 8.2. Coordinación y revisión
 
-La coordinación del trabajo incluirá actividades de análisis, organización documental, identificación de inconsistencias y evaluación de propuestas.
+CORE (ChatGPT) será el asistente principal para mantener la continuidad del proyecto, organizar el trabajo, planificar tareas, revisar la documentación, identificar inconsistencias, evaluar propuestas y dar seguimiento a las actividades pendientes.
 
-Las recomendaciones técnicas deberán distinguir entre información comprobada, alternativas propuestas y decisiones aprobadas.
+También podrá contribuir a las soluciones técnicas y a su verificación dentro de las autorizaciones concedidas.
+
+Las recomendaciones deberán distinguir entre información comprobada, alternativas propuestas y decisiones aprobadas. CORE no sustituye la autoridad del responsable del proyecto.
 
 ### 8.3. Apoyo técnico al desarrollo
 
-Podrán utilizarse herramientas y colaboradores de apoyo para tareas como análisis de código, implementación, pruebas, documentación y revisión técnica.
+Claude será el colaborador técnico principal para analizar código, proponer soluciones, implementar cambios autorizados, elaborar pruebas y documentar resultados técnicos.
 
-Sus aportes deberán ajustarse al alcance aprobado y a los estándares establecidos.
+Codex será el colaborador técnico alternativo. Podrá participar cuando se requiera una segunda opinión, resolver una discrepancia o aprovechar una capacidad específica. No será necesario que ambos intervengan en todas las tareas.
 
-Ningún colaborador o herramienta tendrá autoridad para modificar unilateralmente las decisiones principales del proyecto.
+Todos los asistentes y colaboradores deberán respetar el alcance aprobado, los estándares y las autorizaciones expresas del responsable. Una solicitud de análisis o propuesta no concede permiso para modificar archivos, configuraciones ni datos.
 
-Las reglas operativas de colaboración, entrega y revisión de cambios se desarrollarán en el documento **08 — Protocolo de colaboración y gestión de cambios**.
+Las reglas operativas se establecen en el documento **08 — Protocolo de Colaboración y Gestión de Cambios**.
 
 ## 9. Organización de la documentación
 
@@ -385,7 +400,7 @@ Las modificaciones importantes deberán seguir este procedimiento:
 5. Actualizar los documentos correspondientes.
 6. Implementar y verificar los cambios cuando corresponda.
 
-Los cambios menores de redacción o formato podrán realizarse sin generar una nueva decisión, siempre que no alteren el significado del contenido.
+Los cambios menores de redacción o formato podrán realizarse sin generar una nueva decisión, siempre que no alteren el significado del contenido. Si los realiza un asistente o colaborador, deberán estar comprendidos en una autorización expresa del responsable.
 
 ## 10. Etapas generales del proyecto
 
@@ -470,6 +485,7 @@ El propósito de esta documentación es facilitar el trabajo, mantener la cohere
 
 | Versión | Fecha | Descripción |
 |---|---|---|
+| 1.3 | 04/12/2026 | Actualización de responsabilidades, autorizaciones y criterios de aceptación de tareas. |
 | 1.2 | 27/11/2026 | Correciones de consistencia documental
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |

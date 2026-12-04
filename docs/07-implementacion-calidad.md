@@ -2,9 +2,9 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.1
+**Versión del documento:** 1.3
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 24 de noviembre de 2026
+**Última actualización:** 4 de diciembre de 2026
 **Estado:** Plan inicial de implementación basado en el diagnóstico del repositorio, pendiente de confirmar la línea base local y establecer el backlog técnico.
 **Documentos de referencia:** 00 — Dirección del Proyecto; 01 — Requisitos y Backlog; 02 — Procesos y Casos de Uso; 03 — Arquitectura Técnica; 04 — Modelo de Datos; 05 — Diseño de Interfaces; 06 — Estándares de Desarrollo
 **Responsable de las decisiones:** Responsable del proyecto
@@ -227,15 +227,15 @@ Las tareas pequeñas podrán utilizar registros simplificados cuando no sea nece
 
 **En desarrollo:** actividad en ejecución.
 
-**En revisión:** implementación disponible para comprobar.
+**En revisión:** resultado de análisis, propuesta o implementación disponible para comprobar según los criterios de la tarea.
 
 **Bloqueada:** requiere resolver una dependencia o problema.
 
-**Completada:** actividad verificada y aceptada conforme a sus criterios.
+**Completada:** actividad verificada conforme a sus criterios y aceptada expresamente por el responsable del proyecto.
 
 **Cancelada:** actividad descartada mediante una decisión justificada.
 
-Estos estados no deben confundirse con los estados de las historias de usuario ni con la situación de un requisito.
+Estos estados no deben confundirse con los estados de las historias de usuario ni con la situación de un requisito. El resultado comunicado por un colaborador no cambia por sí solo el estado oficial de una tarea. CORE coordina el seguimiento y la revisión; el responsable aprueba su cierre. Una tarea de análisis puede completarse sin modificar código si satisface los criterios acordados. Las verificaciones pendientes deberán quedar registradas.
 
 ### 5.4. División del trabajo
 
@@ -710,7 +710,7 @@ Establece las convenciones y criterios de calidad del código.
 
 **Documento 08 — Protocolo de Colaboración y Gestión de Cambios**
 
-Desarrollará los procedimientos para asignar, revisar, aprobar e integrar aportes.
+Establece los procedimientos vigentes para asignar tareas, delimitar autorizaciones, revisar, aprobar e integrar aportes.
 
 ## 18. Mantenimiento del documento
 
@@ -748,6 +748,7 @@ Este documento servirá como referencia para organizar las actividades y verific
 
 | Versión | Fecha | Descripción |
 |---|---|---|
+| 1.3 | 04/12/2026 | Alineación de estados de tareas, aceptación y referencias al protocolo de colaboración vigente. |
 | 1.2 | 27/11/2026 | Correciones de consistencia documental
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |

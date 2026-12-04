@@ -2,10 +2,10 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.1
+**Versión del documento:** 1.3
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 24 de noviembre de 2026
-**Estado:** Protocolo inicial, pendiente de validación mediante su aplicación práctica
+**Última actualización:** 4 de diciembre de 2026
+**Estado:** Protocolo vigente de colaboración y gestión de cambios.
 **Documentos de referencia:** 00 — Dirección del Proyecto; 01 — Requisitos y Backlog; 02 — Procesos y Casos de Uso; 03 — Arquitectura Técnica; 04 — Modelo de Datos; 05 — Diseño de Interfaces; 06 — Estándares de Desarrollo; 07 — Implementación y Calidad
 **Responsable de las decisiones:** Responsable del proyecto
 
@@ -38,7 +38,7 @@ El responsable del proyecto conserva la autoridad para aprobar decisiones relaci
 - Integración de modificaciones importantes.
 - Preparación de versiones de entrega.
 
-Los colaboradores podrán proponer alternativas, identificar errores y presentar recomendaciones, pero no deberán interpretar sus propias propuestas como decisiones aprobadas.
+Los colaboradores podrán proponer alternativas, identificar errores y presentar recomendaciones, pero no deberán interpretar sus propias propuestas como decisiones aprobadas. Toda modificación de archivos, configuraciones o datos por un asistente o colaborador requiere autorización expresa del responsable, conforme a la sección 7.
 
 ### 2.2. Información verificable
 
@@ -108,9 +108,9 @@ La utilización de colaboradores no transfiere automáticamente estas responsabi
 
 ### 3.2. Coordinación y revisión general
 
-La coordinación podrá contar con apoyo de ChatGPT, utilizado como asistente principal para organizar el trabajo y mantener la continuidad documental.
+CORE (ChatGPT) será el asistente principal para coordinar el trabajo, mantener la continuidad del proyecto y dar seguimiento a las tareas pendientes, de acuerdo con las decisiones DEC-2026-12-001 a DEC-2026-12-005 del Documento 00.
 
-Sus responsabilidades de apoyo podrán incluir:
+Sus responsabilidades incluyen:
 
 - Analizar necesidades.
 - Revisar requisitos y documentación.
@@ -120,14 +120,16 @@ Sus responsabilidades de apoyo podrán incluir:
 - Evaluar informes de implementación.
 - Revisar riesgos y alternativas.
 - Comprobar la coherencia entre los documentos.
+- Dar seguimiento a tareas, bloqueos y verificaciones pendientes.
+- Participar en el análisis, las soluciones y las comprobaciones técnicas cuando corresponda.
 
 Las recomendaciones deberán distinguir los hechos comprobados de las propuestas.
 
-La coordinación no tendrá autoridad para modificar decisiones importantes sin aprobación.
+CORE no tendrá autoridad para modificar decisiones aprobadas ni archivos, configuraciones o datos del proyecto sin la autorización correspondiente.
 
 ### 3.3. Colaboración técnica
 
-Claude podrá utilizarse como apoyo para actividades de programación, análisis de código, implementación y pruebas.
+Claude será el colaborador técnico principal para actividades de programación, análisis de código, propuestas, implementación autorizada y pruebas.
 
 Entre sus posibles responsabilidades se encuentran:
 
@@ -144,9 +146,11 @@ Claude deberá trabajar dentro de los permisos, archivos y objetivos establecido
 
 No podrá asumir que tiene autorización general para reorganizar el repositorio o modificar decisiones arquitectónicas.
 
-### 3.4. Otros colaboradores
+### 3.4. Colaborador técnico alternativo y otros apoyos
 
-Podrán incorporarse otras personas o herramientas cuando resulte conveniente.
+Codex será el colaborador técnico alternativo. Se recurrirá a él cuando aporte una capacidad específica, exista un bloqueo relevante o sea necesaria una segunda opinión. Sus permisos serán los mismos que los de cualquier colaborador, independientemente de su acceso técnico al entorno local.
+
+Podrán incorporarse otras personas o herramientas cuando el responsable lo apruebe y exista una necesidad justificada.
 
 Su participación deberá respetar las mismas reglas de alcance, autorización, seguridad y verificación.
 
@@ -238,6 +242,8 @@ Antes de asignar una tarea técnica se procurará definir:
 - Problema o necesidad.
 - Referencias documentales.
 - Archivos o módulos relacionados.
+- Rama y commit de referencia, cuando la tarea dependa del repositorio.
+- Modalidad de trabajo y archivos cuya modificación se autoriza, si procede.
 - Comportamiento esperado.
 - Restricciones y límites.
 - Criterios de aceptación.
@@ -250,13 +256,13 @@ No todos los campos serán necesarios para tareas pequeñas.
 
 Las instrucciones deberán diferenciar entre:
 
-**Cambios permitidos:** modificaciones necesarias para completar la actividad.
+**Cambios permitidos:** modificaciones expresamente autorizadas por el responsable para completar la actividad.
 
 **Cambios condicionados:** modificaciones que requieren autorización adicional.
 
 **Cambios excluidos:** partes del proyecto que no deben alterarse.
 
-Cuando una tarea requiera modificar archivos no previstos, el colaborador deberá evaluar si el cambio es indispensable y si se encuentra dentro de su autorización.
+Cuando una tarea requiera modificar archivos no previstos, el colaborador deberá explicar la necesidad y obtener autorización expresa antes de ampliar el alcance.
 
 No se considerará que una tarea específica concede permiso para modificar cualquier componente del repositorio.
 
@@ -285,7 +291,7 @@ No será necesario realizar un análisis extenso cuando la actividad sea sencill
 
 ### 6.2. Revisión del alcance
 
-El colaborador deberá comprobar si la solución prevista puede ejecutarse dentro de los límites autorizados.
+El colaborador deberá comprobar la modalidad de trabajo y si la solución prevista puede ejecutarse dentro de los límites autorizados. La solicitud de análisis o propuesta no autoriza modificaciones.
 
 Si identifica una necesidad de cambiar arquitectura, requisitos o reglas de negocio, deberá comunicarla antes de aplicar la modificación.
 
@@ -301,6 +307,8 @@ En tareas de complejidad media o alta deberá establecerse brevemente:
 El plan deberá servir para orientar el trabajo, sin convertirse en documentación innecesaria.
 
 ### 6.4. Implementación
+
+Solo se iniciará cuando el responsable haya autorizado expresamente las modificaciones y su alcance. Una autorización delimitada podrá cubrir todos los archivos y cambios previstos en la tarea, sin solicitar permiso por cada línea.
 
 Los cambios deberán respetar:
 
@@ -325,22 +333,25 @@ También deberán revisarse posibles efectos sobre funcionalidades existentes.
 
 El colaborador deberá presentar un informe comprensible que permita revisar los cambios.
 
-El informe no sustituye la inspección del código ni las pruebas cuando estas sean necesarias.
+El informe no sustituye la inspección del código ni las pruebas cuando estas sean necesarias. Una entrega disponible se registrará en revisión, no como completada, hasta satisfacer los criterios de aceptación y obtener la aprobación del responsable (Documento 07, sección 5.3).
 
 ## 7. Límites de autorización
 
-### 7.1. Cambios ordinarios
+### 7.1. Modalidades de trabajo y cambios ordinarios
 
-Podrán ejecutarse dentro de una tarea autorizada:
+Las autorizaciones se aplican por igual a CORE, Claude, Codex y cualquier otro asistente o colaborador.
 
-- Correcciones puntuales.
-- Implementación de comportamientos especificados.
-- Validaciones relacionadas.
-- Ajustes de componentes involucrados.
-- Pruebas correspondientes.
-- Actualización de comentarios o documentación directamente afectada.
+| Modalidad | Actividades permitidas |
+|---|---|
+| Análisis | Consultar los archivos e información autorizados, identificar problemas y explicar alternativas, sin modificar el proyecto. |
+| Propuesta | Diseñar soluciones y presentar código o borradores para revisión, sin aplicar cambios a los archivos, configuraciones o datos del proyecto. |
+| Implementación autorizada | Aplicar únicamente las modificaciones expresamente autorizadas, dentro de los archivos, objetivos y restricciones establecidos. |
 
-Siempre deberán respetarse los límites indicados en la tarea.
+En modalidad de implementación podrán incluirse correcciones puntuales, comportamientos especificados, validaciones, ajustes, pruebas y documentación directamente afectada, siempre que estén comprendidos en la autorización.
+
+La autorización deberá quedar identificable en el historial de trabajo. No implica permiso general de escritura, instalación de dependencias, ejecución de operaciones que alteren datos ni integración mediante Git. Si surge una necesidad fuera del alcance, se consultará al responsable antes de ejecutarla.
+
+Cuando la modalidad no esté clara, se limitará el trabajo a análisis o propuesta sin modificaciones hasta aclararla.
 
 ### 7.2. Cambios que requieren aprobación adicional
 
@@ -353,7 +364,7 @@ Salvo autorización explícita, no deberán ejecutarse unilateralmente:
 - Modificación de requisitos.
 - Cambios en reglas comerciales.
 - Alteraciones importantes del modelo de datos.
-- Incorporación de dependencias relevantes.
+- Instalación, actualización o eliminación de dependencias.
 - Eliminación de funcionalidades.
 - Cambios de permisos o mecanismos de autenticación.
 - Integración de proveedores externos.
@@ -366,6 +377,7 @@ Deberán requerir autorización explícita y revisión de consecuencias:
 - Eliminaciones de datos.
 - Migraciones destructivas.
 - Restablecimientos de bases de datos.
+- Creación o eliminación de ramas, commits, merges, push y otras operaciones que modifiquen el repositorio o sus referencias.
 - Reescritura del historial Git.
 - Operaciones de fuerza sobre ramas compartidas.
 - Eliminación de archivos ajenos a la tarea.
@@ -375,7 +387,7 @@ Deberán requerir autorización explícita y revisión de consecuencias:
 - Activación de servicios con costos.
 - Ejecución de transacciones comerciales reales.
 
-Una autorización para escribir código no implica autorización para ejecutar estas operaciones.
+Una autorización para escribir código no implica autorización para ejecutar estas operaciones. Las comprobaciones que requieran comandos o acceso a recursos deberán respetar los permisos específicos acordados; si pueden modificar archivos, configuraciones o datos fuera de lo autorizado, se solicitará permiso adicional.
 
 ### 7.4. Solicitudes ambiguas
 
@@ -474,7 +486,7 @@ Según el riesgo de la tarea se comprobará:
 
 ### 9.4. Revisión independiente
 
-Las modificaciones de mayor riesgo podrán someterse a una revisión adicional por otro colaborador o herramienta.
+Las modificaciones de mayor riesgo podrán someterse a una revisión adicional, preferentemente mediante Codex cuando se requiera una perspectiva técnica alternativa. No se duplicará rutinariamente el trabajo de Claude.
 
 Esto resulta especialmente conveniente para autenticación, permisos, pagos, integridad de datos y cambios estructurales.
 
@@ -484,7 +496,7 @@ La revisión adicional no reemplaza la aprobación del responsable del proyecto.
 
 ### 10.1. Estado del repositorio
 
-Antes de modificar archivos deberá comprobarse el estado del repositorio y detectar cambios locales existentes.
+Antes de modificar archivos deberá comprobarse el estado del repositorio, identificar la rama y el commit de referencia y detectar cambios locales existentes. Cuando no se disponga de acceso directo, se solicitará la referencia o los archivos pertinentes al responsable y se declarará lo que no pueda verificarse.
 
 No deberán descartarse modificaciones ajenas a la tarea sin autorización.
 
@@ -511,13 +523,13 @@ La revisión deberá permitir identificar:
 
 ### 10.4. Commits
 
-Los commits deberán corresponder a cambios coherentes y utilizar las convenciones aprobadas.
+Los commits deberán corresponder a cambios coherentes y utilizar las convenciones aprobadas. Ningún colaborador realizará commits sin autorización expresa del responsable.
 
 No se deberán incluir secretos, archivos temporales innecesarios ni modificaciones ajenas a la actividad.
 
 ### 10.5. Integración
 
-Los cambios relevantes se integrarán después de completar las revisiones y verificaciones aplicables.
+Los cambios se integrarán después de completar las revisiones y verificaciones aplicables y obtener la aprobación del responsable. Las operaciones de merge y push por colaboradores requieren autorización expresa.
 
 No se asumirá que una modificación es segura únicamente porque puede fusionarse sin conflictos de Git.
 
@@ -594,6 +606,10 @@ Antes de comenzar una tarea importante deberá comprobarse que las instrucciones
 
 Las decisiones recientes aprobadas deberán prevalecer sobre materiales históricos incompatibles.
 
+Para las tareas que dependan del código vigente, se identificará la rama y el commit de referencia. Cuando se utilice el conocimiento del proyecto de Claude, se procurará sincronizar la rama correspondiente antes de comenzar; no se asumirá que esa sincronización es automática ni que incluye cambios locales sin publicar.
+
+Si la sincronización no está disponible o la tarea corresponde a otra rama o a cambios locales, el responsable podrá proporcionar los archivos pertinentes de forma temporal. Se consultarán solo los componentes necesarios para la actividad. Si no puede confirmarse la versión examinada, se indicará esa limitación antes de proponer o aplicar modificaciones.
+
 ### 12.3. Transferencia de tareas
 
 Cuando una actividad pase de un colaborador a otro, deberá mantenerse un resumen del estado del trabajo.
@@ -614,7 +630,7 @@ Si dos colaboradores recomiendan soluciones diferentes, deberán evaluarse sus a
 
 No se elegirá una propuesta únicamente por el nombre de la herramienta o por la seguridad con la que haya sido expresada.
 
-La decisión final corresponderá al responsable del proyecto.
+CORE coordinará el contraste de evidencias, consecuencias y comprobaciones necesarias. Si ninguna alternativa está verificada, se conservará la incertidumbre y se propondrá una comprobación delimitada, sin considerar resuelto el problema. La decisión final corresponderá al responsable del proyecto.
 
 ### 12.5. Comunicación eficiente
 
@@ -687,11 +703,14 @@ Para tareas de programación de complejidad media o alta se podrá utilizar la s
 **Objetivo:** Resultado esperado  
 **Referencias:** Requisitos, historias y documentos aplicables  
 **Contexto:** Estado conocido del módulo  
-**Archivos relacionados:** Rutas o componentes identificados
+**Rama y commit de referencia:** Si corresponde; indicar si no se han confirmado  
+**Modalidad:** Análisis, propuesta o implementación autorizada  
+**Archivos relacionados:** Rutas o componentes identificados  
+**Archivos autorizados para modificación:** Rutas concretas o ninguno
 
 **Trabajo autorizado:**
 
-Describir las modificaciones necesarias.
+Describir las actividades y, si corresponde, las modificaciones expresamente autorizadas por el responsable. Indicar permisos específicos para comandos, dependencias u operaciones de Git cuando sean necesarios.
 
 **Fuera del alcance:**
 
@@ -723,7 +742,7 @@ Al finalizar una tarea técnica, el colaborador deberá proporcionar un informe 
 
 **Tarea:** Identificador y nombre.
 
-**Estado:** Completada, parcial, bloqueada o no completada.
+**Resultado comunicado:** Entregada para revisión, parcial, bloqueada o no entregada. No equivale al estado oficial de la tarea definido en el Documento 07.
 
 **Resumen:**
 
@@ -731,7 +750,7 @@ Explicación breve del resultado.
 
 **Archivos modificados:**
 
-Identificación de los archivos afectados y sus cambios principales.
+Identificación de los archivos realmente creados, modificados o eliminados y sus cambios principales. Indicar si no se modificó ninguno.
 
 **Decisiones técnicas:**
 
@@ -755,66 +774,37 @@ Recomendaciones que no se implementaron por estar fuera del alcance o necesitar 
 
 **Referencia de Git:**
 
-Rama, commit o referencia disponible, cuando corresponda.
+Rama y commit examinados y, cuando corresponda, referencia de los cambios entregados. Si no se pudieron confirmar, indicarlo.
 
 **Resultado final:**
 
 Indicación de si el cambio está disponible para revisión o necesita trabajo adicional.
 
-No deberá declararse una tarea completada si únicamente se ha formulado una propuesta sin implementarla.
+El colaborador deberá distinguir una propuesta entregada, una implementación entregada y una verificación ejecutada. Una tarea de análisis o propuesta puede aceptarse sin implementación si cumple su objetivo; en todos los casos, solo el responsable podrá aprobar el cierre oficial después de revisar los criterios aplicables.
 
-## 16. Aplicación inicial del protocolo
+## 16. Procedimiento habitual de colaboración
 
-### 16.1. Primera fase de utilización
+### 16.1. Identificación y preparación
 
-El protocolo comenzará a aplicarse durante la revisión del código actualizado y la posterior incorporación de colaboradores técnicos.
+El responsable y CORE identifican la necesidad, revisan el estado conocido y delimitan el objetivo, la modalidad de trabajo, las referencias vigentes, los criterios de aceptación y los permisos de la tarea.
 
-Antes de asignar la primera actividad de implementación a Claude, y considerando que ya existe un diagnóstico inicial, se deberá verificar la copia local vigente, confirmar los cambios recientes y establecer una línea base reproducible.gi
+### 16.2. Análisis y propuesta
 
-1. Revisar el repositorio vigente.
-2. Confirmar sus tecnologías y estructura.
-3. Identificar las funcionalidades existentes.
-4. Ejecutar las pruebas disponibles.
-5. Establecer el backlog técnico inicial.
-6. Definir los límites de las primeras tareas.
+Claude será el colaborador habitual para examinar los componentes pertinentes y proponer una solución. Deberá comunicar las incertidumbres, los riesgos y las verificaciones necesarias. CORE podrá participar directamente en el análisis o la solución cuando resulte conveniente.
 
-### 16.2. Incorporación de Claude
+### 16.3. Revisión y autorización
 
-La participación de Claude comenzará con una actividad limitada y verificable.
+CORE y el responsable revisan la propuesta según el riesgo y la complejidad. Cuando se necesite una segunda opinión o exista una discrepancia relevante, podrá recurrirse a Codex. El responsable decide si se autoriza la implementación y delimita los cambios permitidos.
 
-La tarea inicial deberá permitir evaluar:
+### 16.4. Implementación y verificación
 
-- Comprensión de las instrucciones.
-- Respeto por el alcance.
-- Calidad del análisis técnico.
-- Claridad de los cambios.
-- Cumplimiento de los estándares.
-- Capacidad para explicar pruebas y limitaciones.
-- Manejo de decisiones pendientes.
+El responsable o el colaborador autorizado aplica los cambios previstos. Se revisan las diferencias, se ejecutan las comprobaciones pertinentes dentro de los permisos concedidos y se informan los resultados, las limitaciones y los problemas pendientes. Las pruebas no ejecutadas no se presentarán como satisfactorias.
 
-No se concederá acceso irrestricto ni autorización general para reorganizar el proyecto como parte de una prueba inicial.
+### 16.5. Aceptación, integración y continuidad
 
-### 16.3. Evaluación del resultado
+CORE mantiene el seguimiento y contrasta el resultado con los criterios de aceptación. El responsable decide si acepta, solicita correcciones o aplaza la tarea. Solo tras la revisión y aprobación correspondientes se registra como completada y se autoriza su integración cuando proceda.
 
-Después de la primera actividad se revisará si el procedimiento fue suficientemente claro y si los resultados cumplieron los criterios establecidos.
-
-Cuando aparezcan dificultades, se corregirán las instrucciones o el procedimiento antes de ampliar la participación.
-
-No se asumirá que una prueba exitosa demuestra que todas las tareas futuras se ejecutarán correctamente.
-
-### 16.4. Colaboración posterior
-
-Una vez validado el procedimiento, podrán asignarse actividades de mayor alcance de manera gradual.
-
-La autonomía podrá variar según el riesgo y las autorizaciones concedidas para cada tarea.
-
-Los cambios críticos conservarán los controles correspondientes.
-
-### 16.5. Estado para la primera asignación técnica
-
-El diagnóstico del repositorio ya se realizó sobre un ZIP de la copia local; detectó frontend recuperable, CRUD local, login provisional y ausencia de backend comercial. La documentación se actualizó con Node.js + Express, MySQL y reglas comerciales aprobadas. Antes de la primera tarea para Claude deberá comprobarse el estado del repositorio tras las correcciones locales de nomenclatura, registrar una línea base reproducible y entregar únicamente el contexto y los archivos necesarios.
-
-La primera tarea será limitada y verificable; no autoriza modificar por iniciativa propia las reglas comerciales, el modelo físico, la estrategia de autenticación ni dependencias críticas.
+Este flujo se ajustará al tamaño y riesgo de cada tarea. Las actividades sencillas podrán agrupar pasos sin generar informes extensos ni duplicar revisiones. No se omitirán la autorización expresa de modificaciones ni las comprobaciones necesarias para aceptar el resultado.
 
 ## 17. Trazabilidad y seguimiento
 
@@ -870,7 +860,7 @@ El procedimiento de colaboración podrá considerarse aplicado correctamente cua
 1. La actividad tiene un objetivo identificado.
 2. El colaborador conoce los límites relevantes.
 3. Se utiliza información vigente o se declaran sus limitaciones.
-4. No se modifican decisiones importantes sin autorización.
+4. No se modifican archivos, configuraciones, datos ni decisiones aprobadas sin la autorización correspondiente.
 5. Los cambios realizados son identificables.
 6. Se mantienen las convenciones aplicables.
 7. Las pruebas ejecutadas se comunican con veracidad.
@@ -905,7 +895,7 @@ El desarrollo de Tazza Du Vita podrá recibir aportes de distintos colaboradores
 
 La documentación oficial establecerá el alcance y los comportamientos esperados, mientras que el código y las pruebas permitirán comprobar el estado real de la implementación.
 
-Las actividades deberán asignarse con objetivos y límites definidos. Los cambios importantes requerirán aprobación y los resultados deberán revisarse antes de aceptarse.
+Las actividades deberán asignarse con objetivos y límites definidos. Toda modificación por asistentes o colaboradores requerirá autorización expresa y los resultados deberán revisarse y aceptarse antes del cierre.
 
 La colaboración deberá contribuir a completar la primera versión de manera organizada, sin introducir dependencias innecesarias, modificaciones injustificadas o pérdida de funcionalidades existentes.
 
@@ -917,6 +907,7 @@ Este protocolo busca facilitar el trabajo y proteger la continuidad del proyecto
 
 | Versión | Fecha | Descripción |
 |---|---|---|
+| 1.3 | 04/12/2026 | Formalización de colaboradores, modalidades de trabajo, permisos, sincronización y verificación de entregas. |
 | 1.2 | 27/11/2026 | Correciones de consistencia documental
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |

@@ -2,9 +2,9 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.1
+**Versión del documento:** 1.3
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 24 de noviembre de 2026
+**Última actualización:** 4 de diciembre de 2026
 **Estado:** Estándares iniciales, pendientes de contraste con el código actual
 **Documentos de referencia:** 00 — Dirección del Proyecto; 01 — Requisitos y Backlog; 02 — Procesos y Casos de Uso; 03 — Arquitectura Técnica; 04 — Modelo de Datos; 05 — Diseño de Interfaces
 **Responsable de las decisiones:** Responsable del proyecto
@@ -700,7 +700,7 @@ Los aportes técnicos deberán permitir identificar:
 
 Las decisiones importantes sobre alcance, arquitectura o reglas de negocio deberán contar con aprobación.
 
-El procedimiento detallado para asignar tareas, revisar aportes e integrar modificaciones se establecerá en el Documento 08 — Protocolo de Colaboración y Gestión de Cambios.
+El procedimiento para asignar tareas, autorizar modificaciones, revisar aportes e integrar cambios se establece en el Documento 08 — Protocolo de Colaboración y Gestión de Cambios. Ningún asistente o colaborador podrá modificar archivos, configuraciones o datos, instalar dependencias ni realizar operaciones de Git que cambien el repositorio sin la autorización expresa correspondiente del responsable.
 
 ## 15. Decisiones pendientes
 
@@ -781,6 +781,7 @@ Estos estándares servirán como referencia común para el trabajo de programaci
 
 | Versión | Fecha | Descripción |
 |---|---|---|
+| 1.3 | 04/12/2026 | Alineación de las autorizaciones y referencias al protocolo de colaboración vigente. |
 | 1.2 | 27/11/2026 | Correciones de consistencia documental
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |

@@ -275,15 +275,19 @@ El responsable del proyecto conserva la autoridad sobre el alcance, las priorida
 
 ### Colaboración técnica
 
-**ChatGPT (CORE):** apoyo en coordinación, análisis, documentación, planificación y revisión de resultados.
+**Responsable del proyecto:** conserva la autoridad final, define prioridades, autoriza las modificaciones y decide la aceptación de los resultados.
 
-**Claude:** colaborador técnico previsto para análisis de código, implementación, corrección de defectos y pruebas mediante tareas delimitadas.
+**CORE (ChatGPT):** asistente principal para dirección, coordinación, planificación, documentación, análisis, revisión, supervisión y seguimiento. Puede contribuir a las soluciones técnicas dentro de las autorizaciones concedidas.
 
-Los aportes de las herramientas de asistencia deberán ser revisados y verificados antes de integrarse.
+**Claude:** colaborador técnico principal para análisis de código, propuestas, implementación autorizada, corrección de defectos y pruebas mediante tareas delimitadas.
 
-La utilización de un colaborador no implica autorización para modificar requisitos, arquitectura, reglas comerciales o componentes ajenos a la tarea asignada.
+**Codex:** colaborador técnico alternativo para segundas opiniones, discrepancias, bloqueos o tareas en las que aporte una capacidad específica.
 
-Consultar [08 — Protocolo de Colaboración](docs/08-protocolo-colaboracion.md).
+Una solicitud de análisis o propuesta no autoriza modificar archivos, configuraciones o datos. Toda modificación por asistentes o colaboradores requiere autorización expresa del responsable dentro del alcance acordado. Las instalaciones de dependencias y operaciones de Git que cambien el repositorio requieren autorización específica.
+
+Antes de trabajar sobre el código se identificará la referencia vigente y se consultarán los componentes pertinentes. Los resultados deberán revisarse y verificarse; una entrega no equivale a una tarea aceptada. El responsable decide el cierre y la integración de cambios.
+
+Consultar [00 — Dirección del Proyecto](docs/00-direccion-proyecto.md) y [08 — Protocolo de Colaboración](docs/08-protocolo-colaboracion.md).
 
 ## 11. Control de versiones
 
@@ -340,7 +344,9 @@ La secuencia podrá ajustarse según las dependencias y los resultados de las ve
 
 ## Estado de esta documentación
 
-**Versión documental de referencia:** 1.2
-**Última actualización del README:** 27 de noviembre de 2026.
+**Versión documental de referencia:** 1.3
+**Última actualización del README:** 4 de diciembre de 2026.
+
+La versión 1.3 actualiza la metodología de colaboración y el control de cambios. Las secciones técnicas conservan el diagnóstico anterior y requieren contraste con la versión vigente del repositorio antes de considerarse una descripción actual de la implementación.
 
 Este README presenta el estado conocido y el alcance aprobado de Tazza Du Vita. Deberá actualizarse cuando se verifiquen nuevos avances, se modifiquen las decisiones principales o cambien los procedimientos de instalación y ejecución.
