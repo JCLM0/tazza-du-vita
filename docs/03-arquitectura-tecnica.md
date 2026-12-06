@@ -2,7 +2,7 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.1
+**Versión del documento:** 1.2
 **Fecha de creación:** 23 de noviembre de 2026
 **Última actualización:** 24 de noviembre de 2026
 **Estado:** Arquitectura objetivo inicial, pendiente de evaluación técnica y contraste con el código actual
