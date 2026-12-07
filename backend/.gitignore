@@ -1,2 +1,5 @@
 node_modules/
 .env
+# Configuración local de pruebas con credenciales (las plantillas .env.example y .env.test.example sí se versionan).
+.env.test
+.env.*.local
