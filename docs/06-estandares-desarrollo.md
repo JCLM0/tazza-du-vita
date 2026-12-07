@@ -2,9 +2,9 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.3
+**Versión del documento:** 1.4
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 4 de diciembre de 2026
+**Última actualización:** 7 de diciembre de 2026
 **Estado:** Estándares iniciales, pendientes de contraste con el código actual
 **Documentos de referencia:** 00 — Dirección del Proyecto; 01 — Requisitos y Backlog; 02 — Procesos y Casos de Uso; 03 — Arquitectura Técnica; 04 — Modelo de Datos; 05 — Diseño de Interfaces
 **Responsable de las decisiones:** Responsable del proyecto
@@ -183,11 +183,15 @@ No se establecerá obligatoriamente una metodología como BEM hasta comprobar si
 
 ### 3.7. Base de datos
 
-Las convenciones de nombres de tablas, columnas, claves e índices se establecerán al seleccionar el motor de base de datos y aprobar el diseño físico.
+Los nombres físicos aprobados para Product Schema utilizan inglés y `snake_case`, tablas en plural e identificadores autoincrementales. Las restricciones e índices tendrán nombres descriptivos (por ejemplo, `fk_products_category`, `chk_products_price_positive`, `idx_products_category_id`).
 
 No se asumirán como definitivos los nombres del SQL histórico.
 
 La nomenclatura deberá ser consistente y permitir identificar claramente las relaciones.
+
+Las migraciones SQL se mantienen numeradas en `backend/db/migrations/` y se aplican manualmente con autorización del propietario y cuenta administrativa. No modificar una migración ya aplicada: registrar cambios posteriores en nuevas migraciones. Verificar el destino antes del DDL; no ocultar conflictos mediante IF NOT EXISTS. La cuenta `tazza_app` conserva únicamente DML.
+
+Para Product Schema se utiliza DECIMAL(10,2) para precios y DATETIME en UTC; los valores predeterminados usan UTC_TIMESTAMP() y cada UPDATE deberá asignar updated_at explícitamente. La futura capa de acceso debe conservar la precisión decimal y garantizar la interpretación UTC.
 
 ## 4. Estándares de HTML
 
@@ -645,7 +649,7 @@ No se asumirá que una implementación anterior debe eliminarse por ser diferent
 
 ### 12.1. Entornos
 
-Se distinguirán las configuraciones destinadas al desarrollo, las pruebas y la producción cuando corresponda.
+Se distinguen `.env` (desarrollo, `tazza_du_vita`) y `.env.test` (pruebas, `tazza_du_vita_test`), con plantillas públicas sin secretos. Las pruebas de escritura exigen coincidencia exacta del nombre configurado y SELECT DATABASE(), tablas InnoDB, modo estricto y FOREIGN_KEY_CHECKS activo. Se ejecutan en la misma conexión dentro de transacciones con rollback; no TRUNCATE, DROP ni limpieza destructiva automática. Si quedan residuos se informa al propietario.
 
 ### 12.2. Variables de entorno
 
@@ -714,9 +718,9 @@ Las siguientes cuestiones deberán revisarse durante el diagnóstico del código
 | Estrategia de ramas | Propuesta simplificada |
 | Convención de commits | Propuesta |
 | Formateador y herramientas de análisis estático | Pendiente |
-| Framework o entorno de pruebas | Revisar herramientas existentes y definir pruebas del backend |
+| Framework o entorno de pruebas | Node.js (`node:test`), pruebas unitarias e integración separadas; ampliar según necesidad |
 | Convenciones del backend | Node.js + Express aprobados; detalles pendientes |
-| Convenciones del modelo físico de datos | MySQL aprobado; nomenclatura pendiente |
+| Convenciones del modelo físico de datos | Aprobadas para Product Schema; extender de forma coherente a las entidades restantes |
 | Automatización de pruebas | Por verificar |
 
 Las decisiones pendientes no impedirán continuar con la documentación.
@@ -781,9 +785,10 @@ Estos estándares servirán como referencia común para el trabajo de programaci
 
 | Versión | Fecha | Descripción |
 |---|---|---|
+| 1.4 | 07/12/2026 | Convenciones físicas, migraciones manuales, UTC y aislamiento de pruebas. |
 | 1.3 | 04/12/2026 | Alineación de las autorizaciones y referencias al protocolo de colaboración vigente. |
-| 1.2 | 27/11/2026 | Correciones de consistencia documental
+| 1.2 | 27/11/2026 | Correcciones de consistencia documental. |
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |
 
-**Próxima revisión prevista:** al configurar el backend Node.js + Express, establecer las herramientas de calidad y verificar la organización del repositorio.
+**Próxima revisión prevista:** al definir la capa de acceso a datos y los contratos API.

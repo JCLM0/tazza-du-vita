@@ -2,10 +2,10 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.2
+**Versión del documento:** 1.4
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 24 de noviembre de 2026
-**Estado:** Modelo conceptual y lógico preliminar, pendiente de aprobación y contraste con el código actual
+**Última actualización:** 7 de diciembre de 2026
+**Estado:** Modelo conceptual y lógico preliminar para la V1; esquema físico de categorías y productos implementado y validado.
 **Documentos de referencia:** 00 — Dirección del Proyecto; 01 — Requisitos y Backlog; 02 — Procesos y Casos de Uso; 03 — Arquitectura Técnica
 **Responsable de las decisiones:** Responsable del proyecto
 
@@ -133,9 +133,10 @@ Representa los artículos comercializados por Tazza Du Vita.
 |---|---|
 | idProducto | Identificador único |
 | nombre | Nombre comercial |
+| idCategoria | Referencia obligatoria a la categoría |
 | descripcion | Información del producto |
 | precio | Precio vigente |
-| stock | Cantidad disponible, según la política de inventario |
+| stock | Existencias físicas; disponibilidad futura según reservas |
 | imagenReferencia | Referencia a la imagen principal |
 | estadoPublicacion | Indica si puede ofrecerse públicamente |
 | fechaCreacion | Fecha de registro |
@@ -143,7 +144,7 @@ Representa los artículos comercializados por Tazza Du Vita.
 
 **Reglas iniciales:**
 
-- El precio no podrá ser negativo.
+- El precio deberá ser estrictamente mayor que cero.
 - Las existencias no podrán ser negativas.
 - Un producto no deberá ofrecerse para compra si no cumple las condiciones de disponibilidad.
 - Retirar un producto de la oferta no implicará necesariamente eliminarlo de la base de datos.
@@ -151,7 +152,7 @@ Representa los artículos comercializados por Tazza Du Vita.
 
 **Decisión aprobada:** los productos agotados permanecerán visibles sin permitir su compra y los productos desactivados no aparecerán en el catálogo público.
 
-Pendientes: categorías, múltiples imágenes, identificadores comerciales y mecanismo físico para gestionar reservas y existencias.
+La relación Categoría–Producto es 1:N; cada producto pertenece a una categoría. Los productos nuevos quedan sin publicar. Pendientes: datos reales de categorías, múltiples imágenes, identificadores comerciales y mecanismo físico de reservas.
 
 ### 4.3. Carrito
 
@@ -534,25 +535,40 @@ No se propone almacenar números completos de tarjetas, códigos de seguridad u 
 
 ### 12.1. Estado
 
-El diseño físico permanece pendiente.
+Product Schema implementado en MySQL 8.0.45 mediante `backend/db/migrations/001-create-categories-and-products.sql`, integrado en `develop` en `afb30f7` (PR #3); implementación `dcdabfb`. Las tablas se crearon en `tazza_du_vita_test` y `tazza_du_vita`. La validación real de restricciones se realizó exclusivamente en pruebas. El resto del modelo físico sigue pendiente.
 
-Se ha aprobado **MySQL** como motor de base de datos. El esquema físico y sus migraciones siguen pendientes.
+### 12.2. Diccionario físico implementado
 
-### 12.2. Elementos por definir
+**categories**
 
-Una vez seleccionada la tecnología, deberán especificarse:
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | INT UNSIGNED | PK, AUTO_INCREMENT, NOT NULL |
+| slug | VARCHAR(40) | NOT NULL, UNIQUE, CHECK no vacío ni solo espacios |
+| name | VARCHAR(60) | NOT NULL, CHECK no vacío ni solo espacios |
 
-- Tipos de datos.
-- Longitudes y precisión.
-- Claves primarias.
-- Claves foráneas.
-- Restricciones `UNIQUE`.
-- Restricciones `CHECK`.
-- Valores obligatorios.
-- Índices.
-- Políticas de actualización y eliminación.
-- Transacciones.
-- Estrategia de migraciones.
+**products**
+
+| Columna | Tipo | Restricción / valor predeterminado |
+|---|---|---|
+| id | INT UNSIGNED | PK, AUTO_INCREMENT, NOT NULL |
+| category_id | INT UNSIGNED | NOT NULL, FK a categories.id, RESTRICT en UPDATE y DELETE |
+| name | VARCHAR(120) | NOT NULL, CHECK no vacío ni solo espacios |
+| description | VARCHAR(1000) | NOT NULL; mínimo de longitud a validar en la aplicación |
+| price | DECIMAL(10,2) | NOT NULL, CHECK > 0; máximo 99999999.99 |
+| stock | INT | NOT NULL, CHECK >= 0 |
+| image_reference | VARCHAR(255) | NULL por defecto |
+| publication_status | ENUM('published','unpublished') | NOT NULL, DEFAULT 'unpublished' |
+| created_at | DATETIME | NOT NULL, DEFAULT (UTC_TIMESTAMP()) |
+| updated_at | DATETIME | NOT NULL, DEFAULT (UTC_TIMESTAMP()); actualización explícita |
+
+Ambas tablas usan InnoDB, utf8mb4 y utf8mb4_0900_ai_ci. El slug es único sin distinguir mayúsculas ni acentos bajo esa collation. Existe índice sobre `products.category_id`; no se añade unicidad al nombre del producto ni SKU. No hay datos semilla comerciales.
+
+Las fechas se almacenan en UTC por convención: DATETIME no convierte zonas horarias. El futuro repositorio debe asignar `updated_at = UTC_TIMESTAMP()` en cada UPDATE y asegurar la interpretación UTC al leer con mysql2. No se utilizan triggers. Los precios con más de dos decimales pueden redondearse; la aplicación deberá validar la precisión antes de persistir. Los identificadores de LocalStorage no se reutilizarán automáticamente.
+
+La migración es manual, versionada y ejecutada por el propietario con cuenta administrativa. No es transaccional como bloque; no debe repetirse sin revisar el estado de las tablas. `tazza_app` mantiene DML. Las pruebas de escritura se limitan a la base exacta `tazza_du_vita_test`.
+
+Las decisiones D-01 a D-15 constan en TAR-2026-12-001/002 y el Documento 00. La migración, no el SQL histórico, define el esquema físico vigente.
 
 ### 12.3. Script SQL histórico
 
@@ -591,7 +607,7 @@ Las relaciones definitivas deberán conservar la trazabilidad con los procesos d
 
 | Referencia | Asunto | Consecuencia principal |
 |---|---|---|
-| PEN-2026-11-002 | Esquema físico MySQL | Definir tipos, restricciones, índices, migraciones y transacciones
+| PEN-2026-11-002 | Esquema físico MySQL | Productos y categorías implementados; definir las entidades restantes y sus transacciones |
 | PEN-2026-11-003 | Carrito de visitantes | Afecta propiedad y persistencia |
 | PEN-2026-11-004 | Estados y datos de pedidos | Afecta atributos y validaciones |
 | PEN-2026-11-005 | Inventario | Afecta disponibilidad y transacciones |
@@ -602,8 +618,8 @@ Las relaciones definitivas deberán conservar la trazabilidad con los procesos d
 
 También deberán resolverse antes del esquema físico:
 
-- Política de retiro de productos.
-- Necesidad de categorías.
+- Implementación en API y frontend de la política de retiro sin borrado físico.
+- Definición de las categorías comerciales reales y su gestión.
 - Manejo de imágenes adicionales.
 - Tratamiento de descuentos e impuestos.
 - Reglas para modificaciones y cancelaciones de pedidos.
@@ -653,7 +669,7 @@ Se prioriza la integridad de la información, la conservación de pedidos histó
 
 Las entidades del sistema original se han revisado para eliminar dependencias de funcionalidades aplazadas y corregir inconsistencias relevantes.
 
-El modelo se encuentra en una etapa conceptual y lógica preliminar. Su estructura definitiva dependerá de las decisiones de negocio pendientes, de la selección tecnológica y del diagnóstico del código actual.
+El modelo de la V1 sigue parcialmente definido. Product Schema está implementado y validado; las entidades restantes dependen de decisiones comerciales y técnicas pendientes.
 
 El objetivo no es reproducir automáticamente el SQL histórico, sino construir un esquema coherente con el funcionamiento real de la primera versión.
 
@@ -663,8 +679,9 @@ El objetivo no es reproducir automáticamente el SQL histórico, sino construir 
 
 | Versión | Fecha | Descripción |
 |---|---|---|
-| 1.2 | 27/11/2026 | Correciones de consistencia documental
+| 1.4 | 07/12/2026 | Diccionario físico de categorías y productos, reglas aprobadas y migración validada. |
+| 1.2 | 27/11/2026 | Correcciones de consistencia documental. |
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |
 
-**Próxima revisión prevista:** después de verificar la copia local del repositorio y concretar el backlog técnico, los contratos API y las reglas pendientes de implementación.
+**Próxima revisión prevista:** al implementar Product Repository y diseñar las entidades restantes.

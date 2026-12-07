@@ -2,6 +2,9 @@
 
 **Aplicación web de comercio electrónico**
 
+**Versión documental de referencia:** 1.4  
+**Última actualización:** 7 de diciembre de 2026
+
 Tazza Du Vita es un proyecto de software orientado a fortalecer la presencia digital de un emprendimiento colombiano dedicado a la comercialización de productos de bienestar, incluidos productos relacionados con Gano Excel y Ganoderma lucidum.
 
 El objetivo es desarrollar una tienda virtual que permita consultar productos, realizar pedidos y administrar las operaciones comerciales desde una plataforma web.
@@ -14,7 +17,7 @@ El desarrollo se realiza de manera incremental, priorizando una primera versión
 
 El proyecto cuenta con una base de frontend construida con HTML, CSS y JavaScript modular.
 
-El diagnóstico técnico realizado sobre una copia anterior del repositorio identificó las siguientes funcionalidades:
+Estado conocido al 7 de diciembre de 2026, con Product Schema integrado en `develop` en `afb30f7` (PR #3); implementación `dcdabfb`:
 
 | Componente | Estado conocido |
 |---|---|
@@ -26,10 +29,12 @@ El diagnóstico técnico realizado sobre una copia anterior del repositorio iden
 | Carrito de compras | Pendiente de implementación |
 | Gestión de pedidos | Pendiente de implementación |
 | Backend comercial | Pendiente de implementación |
-| Base de datos MySQL | Diseñada parcialmente; integración pendiente |
+| Base de datos MySQL | Conexión operativa; esquema `categories` y `products` implementado en desarrollo y pruebas |
+| Infraestructura backend | Express, pool MySQL y endpoints `/api/health` y `/api/health/db` operativos |
+| Acceso a datos de productos y API comercial | Pendientes |
 | Pagos en línea | Integración condicionada |
 
-Estos estados proceden del diagnóstico inicial. Las modificaciones locales posteriores deberán verificarse antes de actualizar formalmente el estado de implementación.
+Los avances del backend están integrados mediante los PR #1 (Backend Setup, `c54c53a`), #2 (MySQL Connection, `2f2e0dc`) y #3 (Product Schema, `afb30f7`). El frontend sigue utilizando LocalStorage para productos; no existe aún integración comercial con MySQL.
 
 **Importante:** la existencia de una interfaz o un prototipo no significa que su funcionalidad esté preparada para operar comercialmente.
 
@@ -90,7 +95,7 @@ La implementación actual utiliza JavaScript sin frameworks de frontend como Rea
 
 - MySQL.
 
-Node.js, Express y MySQL fueron seleccionados para la arquitectura de la V1, pero su implementación e integración todavía están pendientes.
+Node.js y Express están implementados; la conexión utiliza `mysql2/promise`. MySQL 8.0.45 fue verificado localmente. Se busca compatibilidad con MySQL 8.4 LTS, aún no comprobada mediante ejecución real.
 
 ### Herramientas de desarrollo
 
@@ -128,7 +133,7 @@ La organización general contempla:
 ```text
 tazza-du-vita/
 ├── assets/                 # Recursos gráficos y estáticos
-├── backend/                # Conexión con la base de datos
+├── backend/                # API Express, conexión MySQL, migraciones y pruebas
 ├── css/                    # Estilos de la aplicación
 ├── docs/                   # Documentación oficial
 │   ├── 00-direccion-proyecto.md
@@ -150,7 +155,7 @@ tazza-du-vita/
 
 Esta estructura representa las carpetas principales conocidas y la documentación consolidada. No es un inventario exhaustivo.
 
-La estructura del backend se definirá cuando comience su implementación.
+El backend contiene `src/`, `db/migrations/`, `tests/` y su propio README y configuración. Consultar [backend/README.md](backend/README.md) para el procedimiento técnico vigente.
 
 ## 6. Ejecución en desarrollo
 
@@ -159,6 +164,8 @@ La estructura del backend se definirá cuando comience su implementación.
 - Un navegador web moderno.
 - Un editor de código, preferiblemente Visual Studio Code.
 - Git para el control de versiones.
+- Node.js 20.12 o superior para la carga nativa de `.env` y npm.
+- MySQL Server (entorno local verificado: 8.0.45).
 
 El frontend existente utiliza módulos JavaScript, por lo que se recomienda ejecutarlo mediante un servidor de desarrollo local en lugar de abrir los archivos directamente con el protocolo `file://`.
 
@@ -167,7 +174,7 @@ El frontend existente utiliza módulos JavaScript, por lo que se recomienda ejec
 1. Clonar el repositorio:
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/JCLM0/tazza-du-vita.git
 ```
 
 2. Abrir la carpeta del proyecto en Visual Studio Code.
@@ -176,46 +183,38 @@ git clone <URL_DEL_REPOSITORIO>
 
 4. Acceder a `index.html` desde la dirección proporcionada por el servidor.
 
-La URL del repositorio, el comando oficial de ejecución y las dependencias actuales deberán verificarse en el entorno de desarrollo.
+La rama de referencia para desarrollo es `develop`. El frontend se ejecuta mediante un servidor estático local.
 
 ### Backend y base de datos
 
-La configuración de Node.js, Express y MySQL todavía no está disponible como procedimiento de ejecución del proyecto.
+Consultar [backend/README.md](backend/README.md) antes de configurar el entorno. Desde la raíz:
 
-Cuando se implemente, se documentarán las instrucciones para:
+```bash
+cd backend
+npm install
+npm start
+```
 
-- Instalar dependencias.
-- Configurar variables de entorno.
-- Preparar la base de datos.
-- Ejecutar el servidor.
-- Iniciar el frontend.
-- Ejecutar las pruebas correspondientes.
+Antes de iniciar, configurar `.env` a partir de `.env.example` con una cuenta de aplicación de mínimo privilegio y la base `tazza_du_vita`. Para pruebas de esquema, configurar `.env.test` a partir de `.env.test.example` con destino exclusivo `tazza_du_vita_test`. Los dos archivos locales están excluidos de Git. En MySQL local puede requerirse `DB_ALLOW_PUBLIC_KEY_RETRIEVAL=true`; no habilitarlo para hosts remotos.
 
-No deberán publicarse credenciales reales ni secretos en el repositorio.
+En una instalación nueva, el propietario debe aplicar manualmente `backend/db/migrations/001-create-categories-and-products.sql` con una cuenta administrativa, verificando primero la base seleccionada. No repetir la migración sobre tablas existentes ni ejecutar DDL con `tazza_app`. Las bases locales del propietario ya contienen ambas tablas.
+
+El servidor escucha por defecto en `http://localhost:4000`. Los endpoints GET `/api/health` y `/api/health/db` permiten comprobar el servicio y la conexión. La primera ruta no consulta MySQL.
 
 ## 7. Pruebas
 
-Durante el diagnóstico anterior se identificaron pruebas automatizadas para determinadas validaciones y operaciones de persistencia del prototipo.
+Resultados locales reportados y revisados al cierre técnico de Product Schema (MySQL 8.0.45):
 
-Su cobertura es parcial y no demuestra que los procesos comerciales completos estén implementados.
+| Comando | Ubicación | Resultado |
+|---|---|---|
+| `npm test` | Raíz | Validación y persistencia del frontend aprobadas |
+| `npm test` | `backend/` | 34/34 aprobadas |
+| `npm run test:integration` | `backend/` | 2/2 aprobadas; conectividad real, solo lectura |
+| `npm run test:integration:schema` | `backend/` | 31/31 aprobadas: 5 guardas aisladas y 26 pruebas reales del esquema; 0 fallos u omisiones |
 
-El procedimiento y los comandos vigentes de pruebas se verificarán antes de documentarlos como instrucciones oficiales.
+Las pruebas de escritura requieren la base exacta `tazza_du_vita_test`, configuración independiente, InnoDB, modo estricto y claves foráneas activas. No forman parte de `npm test`. No ejecutar contra desarrollo ni producción.
 
-Las nuevas funcionalidades deberán incorporar verificaciones adecuadas según su complejidad y riesgo.
-
-Se priorizarán pruebas relacionadas con:
-
-- Registro y autenticación.
-- Permisos de acceso.
-- Catálogo y administración de productos.
-- Carrito de compras.
-- Registro de pedidos.
-- Inventario y concurrencia.
-- Integridad de datos.
-- Manejo de errores.
-- Integración de pagos, si se incorpora.
-
-Consultar [07 — Implementación y Calidad](docs/07-implementacion-calidad.md).
+Estos resultados no acreditan el funcionamiento integral de registro, permisos, compras o API de productos. La validación en MySQL 8.4 sigue pendiente. Consultar [07 — Implementación y Calidad](docs/07-implementacion-calidad.md).
 
 ## 8. Documentación oficial
 
@@ -325,28 +324,23 @@ No deberán utilizarse mecanismos de autenticación provisionales ni simulacione
 
 ## 13. Próximos pasos
 
-Las siguientes actividades orientarán la continuación del desarrollo:
+1. Organizar las prioridades académicas y técnicas antes de iniciar el siguiente incremento.
+2. Implementar Product Repository para el acceso a categorías y productos.
+3. Alinear las validaciones con el esquema y definir Product Service y los contratos de Product API.
+4. Implementar autenticación y permisos antes de habilitar operaciones administrativas reales.
+5. Integrar el catálogo y la administración con la API, sustituyendo progresivamente LocalStorage.
+6. Implementar carrito y pedidos, resolver las reglas de inventario pendientes y evaluar pagos electrónicos.
+7. Verificar regresiones y preparar la validación de la V1.
 
-1. Confirmar la versión local del repositorio y las correcciones recientes.
-2. Establecer una línea base verificable del frontend.
-3. Definir el backlog técnico y los primeros incrementos.
-4. Configurar Node.js, Express y MySQL.
-5. Implementar autenticación y permisos.
-6. Integrar la administración y consulta de productos con el backend.
-7. Implementar carrito y pedidos.
-8. Incorporar pruebas y corregir defectos.
-9. Evaluar la integración de pagos electrónicos.
-10. Preparar la validación de la V1.
-
-La secuencia podrá ajustarse según las dependencias y los resultados de las verificaciones.
+La secuencia es preliminar y podrá ajustarse según dependencias, prioridades y verificaciones. Product Schema no incluye la migración de datos del navegador ni endpoints comerciales.
 
 ---
 
 ## Estado de esta documentación
 
-**Versión documental de referencia:** 1.3
-**Última actualización del README:** 4 de diciembre de 2026.
+**Versión documental de referencia:** 1.4
+**Última actualización del README:** 7 de diciembre de 2026.
 
-La versión 1.3 actualiza la metodología de colaboración y el control de cambios. Las secciones técnicas conservan el diagnóstico anterior y requieren contraste con la versión vigente del repositorio antes de considerarse una descripción actual de la implementación.
+La versión 1.4 registra la infraestructura del backend y Product Schema ya integrados, las decisiones físicas aprobadas y los resultados de verificación. La metodología de colaboración de la v1.3 permanece vigente.
 
 Este README presenta el estado conocido y el alcance aprobado de Tazza Du Vita. Deberá actualizarse cuando se verifiquen nuevos avances, se modifiquen las decisiones principales o cambien los procedimientos de instalación y ejecución.

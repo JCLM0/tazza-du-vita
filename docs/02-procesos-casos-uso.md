@@ -2,9 +2,9 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.2
+**Versión del documento:** 1.4
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 24 de noviembre de 2026
+**Última actualización:** 7 de diciembre de 2026
 **Estado:** Especificación funcional inicial, pendiente de validación de procesos y contraste con el código actual
 **Documentos de referencia:** 00 — Dirección del Proyecto; 01 — Requisitos y Backlog
 **Responsable de las decisiones:** Responsable del proyecto
@@ -322,7 +322,7 @@ El sistema muestra un aviso sin presentar información inexistente como si estuv
 
 El usuario puede consultar el catálogo sin necesidad de autenticarse.
 
-**Pendiente:** definir filtros, categorías, ordenamiento o búsqueda, si se consideran necesarios para la V1.
+**Pendiente:** definir los filtros, ordenamiento o búsqueda y las categorías comerciales reales, si se consideran necesarios para la V1. La estructura física de categorías ya existe (Documento 04), pero su gestión y presentación no están integradas.
 
 ### CU-2026-11-005 — Consultar producto
 
@@ -1205,7 +1205,8 @@ La documentación mantendrá una separación entre los procesos del negocio, el 
 
 | Versión | Fecha | Descripción |
 |---|---|---|
-| 1.2 | 27/11/2026 | Correciones de consistencia documental
+| 1.4 | 07/12/2026 | Aclaración del estado de categorías físicas frente a las funcionalidades pendientes de catálogo. |
+| 1.2 | 27/11/2026 | Correcciones de consistencia documental. |
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |
 

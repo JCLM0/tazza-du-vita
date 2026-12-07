@@ -2,9 +2,9 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.2
+**Versión del documento:** 1.4
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 24 de noviembre de 2026
+**Última actualización:** 7 de diciembre de 2026
 **Estado:** Especificación inicial de interfaces, pendiente de contraste con el frontend actual
 **Documentos de referencia:** 00 — Dirección del Proyecto; 01 — Requisitos y Backlog; 02 — Procesos y Casos de Uso; 03 — Arquitectura Técnica; 04 — Modelo de Datos
 **Responsable de las decisiones:** Responsable del proyecto
@@ -266,7 +266,7 @@ Los precios deberán ser legibles y utilizar el formato monetario aprobado.
 
 Cuando un producto no esté disponible para comprar, la interfaz deberá comunicarlo y evitar presentar acciones inválidas.
 
-Los filtros, categorías y herramientas de búsqueda se definirán según las necesidades reales del catálogo.
+Los filtros, herramientas de búsqueda y categorías comerciales reales se definirán según las necesidades del catálogo. La tabla de categorías y su relación con productos ya existen en MySQL (Documento 04); la integración con la interfaz permanece pendiente.
 
 **Referencias:** RF-2026-11-005; CU-2026-11-004.
 
@@ -888,7 +888,8 @@ La finalidad de esta especificación es orientar el desarrollo de una experienci
 
 | Versión | Fecha | Descripción |
 |---|---|---|
-| 1.2 | 27/11/2026 | Correciones de consistencia documental
+| 1.4 | 07/12/2026 | Aclaración del estado de categorías físicas frente a las funcionalidades pendientes de catálogo. |
+| 1.2 | 27/11/2026 | Correcciones de consistencia documental. |
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |
 

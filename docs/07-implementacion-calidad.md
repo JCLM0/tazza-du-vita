@@ -2,10 +2,10 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.3
+**Versión del documento:** 1.4
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 4 de diciembre de 2026
-**Estado:** Plan inicial de implementación basado en el diagnóstico del repositorio, pendiente de confirmar la línea base local y establecer el backlog técnico.
+**Última actualización:** 7 de diciembre de 2026
+**Estado:** Desarrollo incremental en curso; infraestructura y Product Schema integrados.
 **Documentos de referencia:** 00 — Dirección del Proyecto; 01 — Requisitos y Backlog; 02 — Procesos y Casos de Uso; 03 — Arquitectura Técnica; 04 — Modelo de Datos; 05 — Diseño de Interfaces; 06 — Estándares de Desarrollo
 **Responsable de las decisiones:** Responsable del proyecto
 
@@ -86,7 +86,7 @@ No será necesario resolver todas las decisiones técnicas antes de cerrar esta 
 
 ### 3.2. Etapa 2 — Diagnóstico técnico
 
-**Estado:** Diagnóstico inicial realizado; comprobación de la copia local pendiente.
+**Estado:** Línea base verificada para los incrementos actuales.
 
 **Objetivo:** establecer el estado real del código actualizado.
 
@@ -127,7 +127,7 @@ No será necesario resolver todas las decisiones técnicas antes de cerrar esta 
 
 ### 3.4. Etapa 4 — Desarrollo e integración
 
-**Estado:** Pendiente.
+**Estado:** En desarrollo.
 
 **Objetivo:** implementar y completar las funcionalidades de la V1.
 
@@ -252,6 +252,17 @@ Por ejemplo, la implementación de pedidos podría separarse en:
 - Interfaz de confirmación.
 
 Esta división es ilustrativa y deberá ajustarse al código real.
+
+### 5.5. Registro de tareas — Product Schema
+
+| Identificador | Actividad | Participación | Resultado |
+|---|---|---|---|
+| TAR-2026-12-001 | Diagnóstico y propuesta de Product Schema | Claude; revisión CORE | Diagnóstico revisado y diseño aprobado por el propietario |
+| TAR-2026-12-002 | Implementación y validación de Product Schema | Claude (implementación inicial); CORE (correcciones y revisión); propietario (ejecución y merge) | Implementación validada e integrada en PR #3; cierre documental sujeto a aprobación del responsable |
+
+Referencia del diagnóstico: `4a44c90`. Base de implementación: `2ee6e1a`. Commit de implementación: `dcdabfb`. Merge en develop: `afb30f7`. El propietario reportó el árbol limpio y sincronizado (0/0). No se declara aceptada una tarea futura por estos resultados.
+
+La skill `tazza-technical-review` v1.0.0 se utilizó según el informe de Claude durante TAR-001. La valoración preliminar de CORE fue favorable, sin prueba comparativa controlada; no se atribuye causalmente la mejora a la skill. En TAR-002 no se invocó para la implementación. CORE aplicó correcciones durante un límite de disponibilidad de Claude; no intervino Codex.
 
 ## 6. Definición de terminado
 
@@ -381,6 +392,19 @@ Se comprobarán:
 Después de modificar funcionalidades existentes se ejecutarán las pruebas necesarias para comprobar que los comportamientos relacionados continúan funcionando.
 
 No será necesario ejecutar todas las pruebas para cada modificación trivial, salvo cuando el riesgo lo justifique.
+
+### 8.7. Evidencia de verificación — 07/12/2026
+
+| Conjunto | Resultado reportado por el propietario |
+|---|---|
+| Frontend: validación y persistencia | Ambas suites aprobadas |
+| Backend: npm test | 34/34 |
+| Conectividad MySQL: npm run test:integration | 2/2 |
+| Guardas aisladas de esquema | 5/5 |
+| Esquema MySQL real | 26/26 |
+| Total test:integration:schema | 31/31; 0 fallos, cancelaciones u omisiones; 600,58 ms |
+
+MySQL 8.0.45, cuenta `tazza_app@localhost`, STRICT_TRANS_TABLES. La primera ejecución de esquema obtuvo 29/31: las dos aserciones de FK esperaban 1452/1451 y recibieron 1216/1217. Se corrigió exclusivamente `assertSqlError` para admitir esas variantes equivalentes, manteniendo los demás códigos estrictos. La segunda ejecución aprobó las 31 pruebas. Se verificaron restricciones, redondeo decimal, valores predeterminados, UTC, Unicode e integridad referencial. La migración se aplicó después en desarrollo; conectividad 2/2 aprobada. No se realizaron pruebas de escritura sobre desarrollo ni se verificó MySQL 8.4.
 
 ## 9. Casos de prueba
 
@@ -640,6 +664,16 @@ Cuando aparezcan bloqueos o cambios de alcance se revisará el backlog.
 
 La incorporación de funcionalidades nuevas deberá respetar las prioridades y decisiones vigentes.
 
+### 15.5. Backlog técnico derivado de Product Schema
+
+- Product Repository: acceso a categorías y productos, consultas parametrizadas, precisión decimal y lectura UTC; actualización explícita de fechas.
+- Product Validation/Service: rechazar coerciones inválidas, stock vacío o fuera de rango, precios no positivos o con más de dos decimales, categorías inexistentes y longitudes incompatibles.
+- Product API: contratos y manejo de errores; permisos antes de operaciones administrativas reales.
+- Frontend Integration: retirar productos sin borrado físico, ocultar no publicados, mostrar agotados sin permitir compra, alinear validaciones, evitar inserción insegura mediante innerHTML, normalizar textos y decidir migración de LocalStorage sin reutilizar automáticamente sus identificadores.
+- Evaluar MySQL 8.4 LTS y datos reales de categorías por separado; no ampliar alcance de Product Schema.
+
+Orden preliminar sujeto a revisión de prioridades académicas y técnicas. No se han implementado estas tareas.
+
 ## 16. Criterios de aceptación de la V1
 
 La primera versión podrá considerarse funcionalmente completada cuando:
@@ -738,7 +772,7 @@ El seguimiento del trabajo deberá facilitar la toma de decisiones y la detecci�
 
 La calidad se comprobará mediante criterios de aceptación, pruebas y evidencias acordes con cada funcionalidad.
 
-El plan de implementación se concretará a partir del diagnóstico inicial, la verificación de la copia local del repositorio y las decisiones técnicas restantes. Se priorizará conservar el frontend funcional, construir el backend y completar progresivamente las operaciones comerciales.
+El plan de implementación se ajusta a la línea base verificada, los incrementos integrados y las decisiones técnicas restantes. Se priorizará conservar el frontend funcional, construir el backend y completar progresivamente las operaciones comerciales.
 
 Este documento servirá como referencia para organizar las actividades y verificar el avance real del proyecto hasta completar la primera versión.
 
@@ -748,9 +782,10 @@ Este documento servirá como referencia para organizar las actividades y verific
 
 | Versión | Fecha | Descripción |
 |---|---|---|
+| 1.4 | 07/12/2026 | Trazabilidad TAR-001/002, resultados reales de pruebas y backlog técnico posterior. |
 | 1.3 | 04/12/2026 | Alineación de estados de tareas, aceptación y referencias al protocolo de colaboración vigente. |
-| 1.2 | 27/11/2026 | Correciones de consistencia documental
+| 1.2 | 27/11/2026 | Correcciones de consistencia documental. |
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |
 
-**Próxima revisión prevista:** al confirmar el estado local del repositorio y establecer las primeras tareas de implementación.
+**Próxima revisión prevista:** al organizar prioridades e iniciar el siguiente incremento.

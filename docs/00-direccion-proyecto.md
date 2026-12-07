@@ -2,10 +2,10 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.3
+**Versión del documento:** 1.4
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 4 de diciembre de 2026
-**Estado:** Documento rector vigente; metodología de colaboración actualizada.
+**Última actualización:** 7 de diciembre de 2026
+**Estado:** Documento rector vigente; decisiones de Product Schema incorporadas.
 **Responsable de las decisiones:** Responsable del proyecto
 
 ---
@@ -47,39 +47,17 @@ Desarrollar una aplicación web de comercio electrónico para Tazza Du Vita que 
 
 ### 3.1. Desarrollo existente
 
-Una revisión técnica anterior identificó una base de frontend desarrollada mediante HTML, CSS y JavaScript modular.
+Al 7 de diciembre de 2026, la referencia técnica es `develop` en `afb30f7` (PR #3); implementación `dcdabfb`. Se mantiene el frontend modular con catálogo, CRUD administrativo provisional y persistencia LocalStorage. Las pruebas de validación y almacenamiento del frontend fueron aprobadas.
 
-Entre los elementos observados se encuentran:
-
-- Estructura de páginas públicas y administrativas.
-- Visualización de productos.
-- Funciones de creación, edición y eliminación de productos.
-- Persistencia provisional mediante LocalStorage.
-- Validaciones y componentes reutilizables.
-- Uso de Git para control de versiones.
-- Pruebas automatizadas relacionadas con validaciones y persistencia.
-
-Estos elementos corresponden a la versión del código examinada durante el diagnóstico anterior. No deben considerarse una descripción definitiva del estado actual hasta revisar nuevamente el repositorio de trabajo.
+El backend Express, la conexión MySQL y el esquema físico de categorías y productos están implementados. La migración se aplicó en desarrollo y pruebas; se aprobaron 34 pruebas del backend, 2 de conectividad y 31 de Product Schema (5 guardas y 26 pruebas reales). Consultar los Documentos 04 y 07.
 
 ### 3.2. Limitaciones conocidas
 
-En el código revisado anteriormente no se identificó un backend operativo ni una integración funcional con una base de datos relacional.
+La autenticación sigue siendo provisional; no existen todavía Product Repository, servicios ni endpoints comerciales de productos. El frontend no utiliza la persistencia MySQL. Carrito, pedidos, permisos reales y pagos permanecen pendientes o condicionados según el alcance aprobado.
 
-También se observaron mecanismos provisionales de autenticación que no son adecuados para un sistema comercial en producción.
+### 3.3. Verificación y continuidad
 
-Las pruebas disponibles cubrían partes concretas de la aplicación, pero no demostraban el funcionamiento integral de los procesos de registro, compra y administración.
-
-### 3.3. Verificación pendiente
-
-Una vez consolidada la documentación, se revisará la versión actual del código para determinar:
-
-- Qué funcionalidades están implementadas y funcionan correctamente.
-- Qué elementos deben conservarse, corregirse o completarse.
-- Qué dependencias y tecnologías están realmente presentes.
-- Qué pruebas existen y qué resultados producen.
-- Qué componentes pueden reutilizarse en la siguiente etapa.
-
-No se realizarán cambios estructurales importantes basándose únicamente en el diagnóstico histórico.
+La rama local y `origin/develop` quedaron sincronizadas y limpias tras el PR #3, según la salida Git del responsable. Las pruebas reales se realizaron en MySQL 8.0.45; MySQL 8.4 no se ha validado. Antes de cada nueva tarea se comprobará la referencia vigente.
 
 ## 4. Alcance de la primera versión
 
@@ -233,6 +211,18 @@ El detalle de las reglas, sus excepciones y su implementación se mantiene en lo
 
 Estas decisiones complementan los acuerdos anteriores y se aplican mediante el Documento 08. No modifican el alcance funcional ni las decisiones de arquitectura de la V1.
 
+### 5.6. Decisiones de Product Schema — 06–07/12/2026
+
+El responsable aprobó las recomendaciones de CORE sobre D-01 a D-15 del informe TAR-2026-12-001. Se registran agrupadas para mantener trazabilidad con TAR-2026-12-002. Los consecutivos siguientes se asignan en esta actualización documental.
+
+| Identificador | Referencia | Decisión | Estado |
+|---|---|---|---|
+| DEC-2026-12-006 | D-01, D-03, D-06, D-14 | Nomenclatura física inglesa snake_case, tablas plurales; categorías independientes con FK; nombre 120 y descripción 1000; sin unicidad de nombre de producto ni SKU. | Aprobada |
+| DEC-2026-12-007 | D-02, D-05, D-07 | Precio estrictamente positivo DECIMAL(10,2); la aplicación validará la longitud mínima de descripción y la precisión antes de persistir. | Aprobada |
+| DEC-2026-12-008 | D-04, D-13, D-15 | Producto nuevo no publicado; imagen principal opcional; reservas fuera de Product Schema, sin cancelar las reglas de inventario aprobadas. | Aprobada |
+| DEC-2026-12-009 | D-08, D-09 | DATETIME en UTC; actualización explícita de updated_at; migración de LocalStorage diferida. | Aprobada |
+| DEC-2026-12-010 | D-10, D-11, D-12 | Migraciones SQL manuales versionadas, DDL administrativo y DML de tazza_app; pruebas de escritura exclusivamente en tazza_du_vita_test; mantener MySQL local actual y evaluar 8.4 por separado. | Aprobada |
+
 ## 6. Asuntos pendientes de definición
 
 Las siguientes cuestiones no deben interpretarse como decisiones aprobadas.
@@ -240,7 +230,7 @@ Las siguientes cuestiones no deben interpretarse como decisiones aprobadas.
 | Identificador | Asunto | Estado |
 |---|---|---|
 | PEN-2026-11-001 | Tecnología backend aprobada; falta diseño detallado de módulos y API | Parcialmente resuelto |
-| PEN-2026-11-002 | Motor MySQL aprobado; esquema físico y migraciones pendientes | Parcialmente resuelto |
+| PEN-2026-11-002 | Motor MySQL, conexión y esquema de productos/categorías implementados; resto del esquema físico pendiente | Parcialmente resuelto |
 | PEN-2026-11-003 | Carrito de visitante aprobado; faltan reglas técnicas de conciliación y persistencia | Parcialmente resuelto |
 | PEN-2026-11-004 | Datos de entrega y seis estados aprobados; faltan transiciones y excepciones | Parcialmente resuelto |
 | PEN-2026-11-005 | Reserva temporal y visibilidad de agotados aprobadas; vencimiento y conciliación pendientes | Parcialmente resuelto |
@@ -414,7 +404,7 @@ Comprende la revisión de la documentación histórica, la resolución de incons
 
 ### Etapa 2 — Diagnóstico del código actual
 
-**Estado:** Diagnóstico inicial realizado; verificación de la copia local pendiente.
+**Estado:** Línea base verificada para los incrementos actuales.
 
 Se examinó una copia del repositorio y se identificaron las funcionalidades existentes, las principales limitaciones y los componentes reutilizables. Las correcciones locales posteriores, especialmente las de nomenclatura, deberán comprobarse antes de comenzar modificaciones estructurales.
 
@@ -432,7 +422,7 @@ Comprende la definición de tareas, dependencias, tecnologías y criterios de ac
 
 ### Etapa 4 — Implementación incremental
 
-**Estado:** Pendiente.
+**Estado:** En desarrollo.
 
 Comprende el desarrollo, integración y corrección de las funcionalidades priorizadas.
 
@@ -450,7 +440,7 @@ Las etapas podrán solaparse cuando resulte conveniente, pero no deberán utiliz
 
 ### Actualización del plan tras el diagnóstico del repositorio
 
-Se revisó el ZIP del código actualizado. Se identificó frontend modular, CRUD de productos y pruebas limitadas, pero no un backend comercial ni persistencia centralizada. Se realizaron posteriormente correcciones de nomenclatura en el equipo del responsable, reportadas como funcionales, que requerirán verificación al integrar nuevos cambios. El siguiente trabajo es diseñar e implementar el backend, completar el flujo comercial y probarlo, sin reescribir el frontend por defecto.
+Se revisó el ZIP del código actualizado. Se identificó frontend modular, CRUD de productos y pruebas limitadas, pero no un backend comercial ni persistencia centralizada. Se realizaron posteriormente correcciones de nomenclatura en el equipo del responsable, reportadas como funcionales, que requerirán verificación al integrar nuevos cambios. Actualización al 07/12/2026: Backend Setup, MySQL Connection y Product Schema están integrados; el siguiente incremento técnico será Product Repository, sujeto a la revisión de prioridades académicas y técnicas.
 
 ## 11. Criterios generales de finalización de la V1
 
@@ -485,9 +475,10 @@ El propósito de esta documentación es facilitar el trabajo, mantener la cohere
 
 | Versión | Fecha | Descripción |
 |---|---|---|
+| 1.4 | 07/12/2026 | Registro de decisiones de Product Schema y actualización del estado técnico. |
 | 1.3 | 04/12/2026 | Actualización de responsabilidades, autorizaciones y criterios de aceptación de tareas. |
-| 1.2 | 27/11/2026 | Correciones de consistencia documental
+| 1.2 | 27/11/2026 | Correcciones de consistencia documental. |
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |
 
-**Próxima revisión prevista:** después de verificar la copia local del repositorio y concretar el backlog técnico, los contratos API y las reglas pendientes de implementación.
+**Próxima revisión prevista:** al definir el siguiente incremento y revisar decisiones comerciales pendientes.

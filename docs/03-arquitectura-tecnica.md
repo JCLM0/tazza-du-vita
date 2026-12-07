@@ -2,9 +2,9 @@
 
 **Proyecto:** Tazza Du Vita
 **Tipo:** Aplicación web de comercio electrónico
-**Versión del documento:** 1.2
+**Versión del documento:** 1.4
 **Fecha de creación:** 23 de noviembre de 2026
-**Última actualización:** 24 de noviembre de 2026
+**Última actualización:** 7 de diciembre de 2026
 **Estado:** Arquitectura objetivo inicial, pendiente de evaluación técnica y contraste con el código actual
 **Documentos de referencia:** 00 — Dirección del Proyecto; 01 — Requisitos y Backlog; 02 — Procesos y Casos de Uso
 **Responsable de las decisiones:** Responsable del proyecto
@@ -77,30 +77,15 @@ El código examinado incluía:
 - Pruebas automatizadas de determinadas operaciones.
 - Control de versiones mediante Git.
 
-### 3.2. Limitaciones de la implementación conocida
+### 3.2. Estado y limitaciones actuales
 
-La versión examinada anteriormente no disponía de un backend operativo conectado a una base de datos relacional.
+La infraestructura Express y MySQL está operativa. `backend/src/` contiene la aplicación, el servidor, la configuración y la conexión mediante pool `mysql2/promise`. Se implementaron GET `/api/health` y GET `/api/health/db`; la primera ruta no consulta la base de datos. El esquema de categorías y productos está aplicado en desarrollo y pruebas.
 
-También utilizaba mecanismos provisionales de autenticación que no son adecuados para proteger operaciones comerciales reales.
+La autenticación sigue siendo provisional y LocalStorage continúa como persistencia de productos del frontend. No existen aún repositorios comerciales, servicios ni endpoints CRUD de productos.
 
-LocalStorage permitía realizar pruebas de persistencia en el navegador, pero no constituía una fuente de datos centralizada y confiable para varios usuarios.
+### 3.3. Línea base técnica
 
-No existe evidencia suficiente para afirmar que la versión actual del proyecto conserva exactamente estas características.
-
-### 3.3. Verificación de la copia clocal
-
-Aunque existe un diagnóstico inicial del repositorio, deberá comprobarse la versión local vigente antes de realizar modificaciones estructurales. Esta verificación permitirá confirmar las correcciones recientes y detectar diferencias respecto al código previamente analizado.
-
-1. Estructura real de carpetas y módulos.
-2. Dependencias existentes.
-3. Separación actual de responsabilidades.
-4. Funcionalidades implementadas.
-5. Mecanismos de almacenamiento y autenticación.
-6. Pruebas disponibles y resultados.
-7. Problemas técnicos que puedan afectar la arquitectura.
-8. Componentes que conviene conservar.
-
-Las decisiones de refactorización o reemplazo deberán basarse en esos resultados.
+Referencia verificada por el responsable: `develop` en `afb30f7` (PR #3); implementación `dcdabfb`. Las pruebas del frontend, 34 del backend, 2 de conectividad y 31 de Product Schema fueron aprobadas. Antes de cada intervención deberá comprobarse el estado actualizado del repositorio.
 
 ## 4. Principios arquitectónicos
 
@@ -237,7 +222,7 @@ La persistencia deberá conservar la información necesaria para las funciones d
 
 Se prevé utilizar una base de datos centralizada que permita gestionar relaciones, restricciones e integridad comercial.
 
-El motor relacional aprobado es MySQL; el esquema físico y la herramienta de acceso a datos siguen pendientes.
+El motor relacional es MySQL. La conexión usa `mysql2/promise` y existe un esquema físico de `categories` y `products` (Documento 04). La capa de acceso comercial sigue pendiente.
 
 El almacenamiento del navegador podrá seguir utilizándose para información temporal o preferencias de interfaz, cuando corresponda.
 
@@ -546,7 +531,7 @@ Se procurará mantener nombres consistentes y evitar dependencias circulares o a
 | Git | Utilizado para control de versiones |
 | Pruebas automatizadas | Identificadas parcialmente |
 
-La presencia de estas tecnologías deberá comprobarse nuevamente en el repositorio actualizado.
+Estas tecnologías están presentes en la línea base; el estado deberá comprobarse antes de nuevos cambios.
 
 ### 12.2. Tecnologías aprobadas y selecciones pendientes
 
@@ -556,7 +541,7 @@ La presencia de estas tecnologías deberá comprobarse nuevamente en el reposito
 | Backend | Node.js + Express aprobados |
 | Base de datos | MySQL aprobado |
 | Comunicación | API REST/JSON propuesta para contratos de la V1 |
-| Librería de acceso a datos / ORM | Pendiente |
+| Librería de acceso a datos / ORM | `mysql2/promise` para conexión; repositorios pendientes; sin ORM incorporado |
 | Mecanismo concreto de sesiones y autenticación | Pendiente |
 | Proveedor de alojamiento | Pendiente |
 | Pasarela de pagos y métodos efectivos | Condicionada, proveedor pendiente |
@@ -589,7 +574,7 @@ El Documento 00 registra como pendientes:
 - PEN-2026-11-007 — Alojamiento y despliegue.
 - PEN-2026-11-008 — Pagos en línea.
 
-Las decisiones DEC-2026-11-010 y DEC-2026-11-011 establecen Node.js con Express y MySQL como tecnologías principales de la V1. Los asuntos PEN-2026-11-001 y PEN-2026-11-002 permanecen parcialmente resueltos porque todavía deben definirse la estructura del backend, la integración con MySQL y el esquema físico.
+Las decisiones DEC-2026-11-010 y DEC-2026-11-011 establecen Node.js con Express y MySQL como tecnologías principales de la V1. Los asuntos PEN-2026-11-001 y PEN-2026-11-002 permanecen parcialmente resueltos porque quedan por definir los módulos comerciales, contratos API y el esquema físico de las demás entidades. La infraestructura y Product Schema ya están implementados.
 
 ### 12.5. Decisiones técnicas posteriores al diagnóstico
 
@@ -809,7 +794,7 @@ Se propone una aplicación web modular, con responsabilidades separadas entre pr
 
 Esta orientación busca facilitar la seguridad, la integridad de los datos, las pruebas y la evolución del proyecto sin introducir complejidad innecesaria.
 
-Las tecnologías principales de la V1 ya están seleccionadas. El siguiente trabajo consistirá en verificar la copia local, concretar la estructura del backend y diseñar los contratos de API, la autenticación y las operaciones de persistencia.
+Las tecnologías principales de la V1 están seleccionadas y la infraestructura inicial está operativa. El siguiente incremento técnico será Product Repository; siguen pendientes los contratos API, la autenticación y los módulos comerciales.
 
 El propósito de la arquitectura no será imponer una estructura teórica, sino orientar decisiones que permitan construir, verificar y mantener el sistema de manera coherente con sus necesidades reales.
 
@@ -819,8 +804,9 @@ El propósito de la arquitectura no será imponer una estructura teórica, sino 
 
 | Versión | Fecha | Descripción |
 |---|---|---|
-| 1.2 | 27/11/2026 | Correciones de consistencia documental
+| 1.4 | 07/12/2026 | Actualización de arquitectura implementada, infraestructura y persistencia de productos. |
+| 1.2 | 27/11/2026 | Correcciones de consistencia documental. |
 | 1.1 | 24/11/2026 | Actualización tras el diagnóstico del repositorio y acuerdos sobre tecnologías, navegación y proceso comercial. |
 | 1.0 | 23/11/2026 | Creación del documento rector a partir de la revisión documental y las decisiones iniciales de alcance. |
 
-**Próxima revisión prevista:** después de verificar la copia local del repositorio y concretar el backlog técnico, los contratos API y las reglas pendientes de implementación.
+**Próxima revisión prevista:** al definir Product Repository y los contratos de la API.
